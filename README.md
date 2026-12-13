@@ -72,7 +72,7 @@ fruit-merge-en-v11/
   tests/                     engine, content, and leaderboard checks
 ```
 
-`python3 build.py` rewrites `site/`, `index.html`, and `Fruit-Merge-Game-English.html` from the template and `content/`. Edit those sources. A change made only under `site/` is lost the next time the build runs. The homepage footer is the footer in `index.template.html`.
+`python3 build.py` rebuilds the offline previews (`index.html` and `Fruit-Merge-Game-English.html`) from `index.template.html` and `content/`. The published homepage, strategy guide, and unblocked page already in `site/` are left in place, and so are the game scripts already in `site/`. Edit those HTML files directly. A missing `site/` file is filled in from the template or the short content fragment. The homepage footer lives in `site/index.html`.
 
 GitHub Actions (`.github/workflows/static.yml`) runs that build and uploads `site/` to GitHub Pages.
 
@@ -103,4 +103,4 @@ Nothing in the tree carries a separate non-MIT license. The generated images are
 
 Issues and pull requests are welcome. Please describe the behavior you expected and what the game did instead.
 
-For gameplay or copy changes, edit the JavaScript, `index.template.html`, `style.css`, or `content/`, then run `python3 build.py` if you need a fresh `site/` directory. `python3 tests/leaderboard_api.test.py` covers the optional score API.
+For gameplay changes, edit the JavaScript under `fruit-merge-en-v11/` and the copies in `site/` that the public pages load. For copy on the published homepage, strategy guide, or unblocked page, edit the HTML in `site/`. `python3 build.py` refreshes the offline previews and fills in any `site/` file that is missing. `python3 tests/leaderboard_api.test.py` covers the optional score API.

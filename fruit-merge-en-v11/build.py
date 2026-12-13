@@ -110,10 +110,16 @@ children = {
 site = ROOT / 'site'
 site.mkdir(exist_ok=True)
 
-# Publish homepage
-(site / 'index.html').write_text(page)
+# The published homepage is fruit-merge-en-v11/site/index.html.
+# Regenerating it from the template would drop the guide links and the
+# homepage section order that fruitmergegame.net serves. The template
+# still builds the offline previews below.
+if not (site / 'index.html').exists():
+    (site / 'index.html').write_text(page)
 
-# Copy static assets
+# Copy static assets only when site/ does not already have them.
+# The copies under site/ are what the public site serves, and they have
+# drifted from the package-root files used for the offline preview.
 for name in [
     'style.css',
     'fruits.js',
@@ -123,7 +129,9 @@ for name in [
     'share.js',
     'game.js'
 ]:
-    shutil.copyfile(ROOT / name, site / name)
+    dest = site / name
+    if not dest.exists():
+        shutil.copyfile(ROOT / name, dest)
 
 shutil.copytree(
     ROOT / 'assets',
@@ -165,9 +173,12 @@ for slug, (title, file) in children.items():
     (site / slug).mkdir(exist_ok=True)
     (ROOT / slug).mkdir(exist_ok=True)
 
-    (site / slug / 'index.html').write_text(
-        child_page(title, body, '/style.css')
-    )
+    # site/<slug>/index.html is the published page when it already exists.
+    # The unblocked page includes the playable game, and the strategy page
+    # includes the score table. The short content fragments must not replace them.
+    published = site / slug / 'index.html'
+    if not published.exists():
+        published.write_text(child_page(title, body, '/style.css'))
 
     (ROOT / slug / 'index.html').write_text(
         child_page(
