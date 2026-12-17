@@ -9,7 +9,7 @@ Generated from the approved 25-fruit character sheet as a 5×5 faceless atlas, p
 Final image-edit prompt:
 > Edit sprite atlas background ONLY. Remove the checkerboard completely. Output actual alpha transparency (RGBA PNG), NOT a drawn checkerboard. All background pixels around and between fruit must be transparent with alpha 0, and all fruit fully opaque. Preserve exactly the same 25 faceless fruit sprites in their present positions, 5x5 equal grid, colors, outlines, highlights and size. Do not change or add anything on fruits. Transparent game sprite atlas, no checkerboard, no white or gray background.
 
-The image generator returned RGB preview pixels despite that request. The game's one-time sprite loader clears only neutral background-connected pixels and detects individual sprite bounds; the white fruit flesh remains opaque. 25 components were verified. Original generated source is preserved in this file.
+The image generator returned RGB preview pixels despite that request. Those neutral background-connected pixels are cleared once, and the 25 sprite bounds are stored with the loader so the page does not repeat that scan. White fruit flesh stays opaque. `fruit-bodies.webp` is the same 1254×1254 sheet in near-lossless WebP (maximum channel change 2, exact alpha). `fruit-bodies.png` is the same masked sheet for browsers that cannot decode WebP.
 
 ## share-template.png
 Workspace asset: `assets/share-template.png`. Based on the specific promotional image the user supplied and selected for sharing.

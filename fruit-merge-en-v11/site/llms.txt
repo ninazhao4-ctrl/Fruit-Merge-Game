@@ -1,0 +1,19 @@
+# Fruit Merge Game
+
+> Free browser game at fruitmergegame.net. Drop fruit into a bowl and merge two identical fruits into the next, bigger one. No download and no account.
+
+Fruit Merge runs in the browser on a phone or a desktop. There are 25 fruits on four merge routes. A pair of the largest fruit on a route is squeezed into juice. Watermelon is the top of one route. Juice Boost, Hammer, and Bomb can each be used once per run. A shared top 15 is shown when the leaderboard can be reached; the bowl still plays when it cannot.
+
+## Pages
+
+- [Play Fruit Merge Game](https://fruitmergegame.net/): The bowl, how merging works, and common questions.
+- [How to Play Fruit Merge](https://fruitmergegame.net/how-to-play-fruit-merge/): Aiming, dropping, the danger line, and automatic drops.
+- [Fruit Merge Fruits List](https://fruitmergegame.net/fruit-merge-fruits-list/): All 25 fruits and the order on each of the four routes.
+- [Fruit Merge Tips](https://fruitmergegame.net/fruit-merge-tips/): Keep matches together, leave one side open, and build large fruit low.
+- [Fruit Merge Strategy Guide](https://fruitmergegame.net/fruit-merge-game-strategy/): Routes, scoring, and the three tools.
+- [Fruit Merge Tools](https://fruitmergegame.net/fruit-merge-tools/): What Juice Boost, Hammer, and Bomb change, once each per run.
+- [Fruit Merge Game Unblocked](https://fruitmergegame.net/fruit-merge-game-unblocked/): The same game in the browser, with no download, when the network allows the page.
+
+## Source
+
+- [Fruit Merge Game on GitHub](https://github.com/ninazhao4-ctrl/Fruit-Merge-Game): Source for the browser game.
