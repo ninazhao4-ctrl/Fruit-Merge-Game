@@ -215,27 +215,32 @@ for name in [
     'share.js',
     'game.js'
 ]:
+    inline = '<script>\n' + (ROOT / name).read_text() + '\n</script>'
+    standalone = standalone.replace(
+        '<script defer src="' + name + '"></script>',
+        inline
+    )
     standalone = standalone.replace(
         '<script src="' + name + '"></script>',
-        '<script>\n' + (ROOT / name).read_text() + '\n</script>'
+        inline
     )
 
-for asset in [
-    'fruit-bodies.png',
-    'share-template.png',
-    'qr.png'
+def data_uri(name, mime):
+    return (
+        'data:' + mime + ';base64,' +
+        base64.b64encode((ROOT / 'assets' / name).read_bytes()).decode()
+    )
+
+# Absolute paths first so a leading slash is not left in front of a data URI.
+for token, uri in [
+    ('/assets/fruit-bodies.webp', data_uri('fruit-bodies.webp', 'image/webp')),
+    ('/assets/fruit-bodies.png', data_uri('fruit-bodies.png', 'image/png')),
+    ('assets/fruit-bodies.webp', data_uri('fruit-bodies.webp', 'image/webp')),
+    ('assets/fruit-bodies.png', data_uri('fruit-bodies.png', 'image/png')),
+    ('assets/share-template.png', data_uri('share-template.png', 'image/png')),
+    ('assets/qr.png', data_uri('qr.png', 'image/png')),
 ]:
-    uri = (
-        'data:image/png;base64,' +
-        base64.b64encode(
-            (ROOT / 'assets' / asset).read_bytes()
-        ).decode()
-    )
-
-    standalone = standalone.replace(
-        'assets/' + asset,
-        uri
-    )
+    standalone = standalone.replace(token, uri)
 
 ranking_doc = (
     (ROOT / 'rankings/index.html')
