@@ -14,7 +14,7 @@ count=0
 for name in ['index.html','site/index.html','Fruit-Merge-Game-English.html']:
  text=(ROOT/name).read_text();page=Page(text)
  assert page.h1==1 and len(page.ids)==len(set(page.ids));count+=1
- title='<title>Fruit Merge Game – Play Free Online</title>' if name=='site/index.html' else '<title>Fruit Merge Game – Play Free Online, No Download or Sign-Up</title>'
+ title='<title>Fruit Merge – Play Free Online Fruit Merge Game</title>' if name=='site/index.html' else '<title>Fruit Merge Game – Play Free Online, No Download or Sign-Up</title>'
  assert title in text;count+=1
  blobs=re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)
  assert len(blobs)==2
